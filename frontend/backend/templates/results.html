@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Recommended Internships</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>🎯 Your Best Internship Matches</h1>
+
+    {% if no_results %}
+      <p>No suitable internships found. Please try again.</p>
+    {% else %}
+      <div class="cards">
+        {% for r in results %}
+        <div class="card">
+          <h2>{{ r['title'] }}</h2>
+          <p><strong>Location:</strong> {{ r['location'] }}</p>
+          <p><strong>Sector:</strong> {{ r['sector'] }}</p>
+          <p><strong>Description:</strong> {{ r['description'] }}</p>
+
+          <div class="match-score">AI Match Score: {{ r['score'] }}%</div>
+          <div class="progress-bar">
+            <div class="progress" style="width: '{{ r['score'] }}%';"></div>
+          </div>
+
+          <a href="{{ r['apply_link'] }}" target="_blank">
+            <button>Apply Now</button>
+          </a>''
+        </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div style="margin-top: 30px;">
+      <a href="{{ url_for('home') }}">
+        <button class="back-btn">⬅ Back to Home</button>
+      </a>
+    </div>
+  </div>
+</body>
+</html>

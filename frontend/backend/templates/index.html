@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PM Internship Recommender</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>PM Internship Recommender</h1>
+    <form action="/recommend" method="POST">
+      <label for="education">Education:</label>
+      <select id="education" name="education" required>
+        <option value="">-- Select Education --</option>
+        <option value="BCA">BCA</option>
+        <option value="B.Sc Computer Science">B.Sc Computer Science</option>
+        <option value="B.Tech CSE">B.Tech CSE</option>
+        <option value="B.Tech IT">B.Tech IT</option>
+        <option value="MCA">MCA</option>
+        <option value="MBA">MBA</option>
+        <option value="Diploma in CS">Diploma in CS</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <label for="skills">Skills (comma separated):</label>
+      <input type="text" id="skills" name="skills" placeholder="e.g., Python, SQL" required>
+      <button type="button" onclick="startVoiceInput()">🎤 Speak Skills</button>
+
+      <label for="sector">Preferred Sector:</label>
+      <input type="text" id="sector" name="sector" placeholder="e.g., Software, Marketing">
+
+      <label for="location">Preferred Location:</label>
+      <input type="text" id="location" name="location" placeholder="e.g., Bengaluru, Delhi">
+
+      <button type="submit">Find Internships</button>
+    </form>
+  </div>
+
+  <script>
+    function startVoiceInput() {
+      const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+      recognition.lang = 'en-IN';
+      recognition.onresult = function(event) {
+        document.getElementById('skills').value = event.results[0][0].transcript;
+      };
+      recognition.start();
+    }
+  </script>
+</body>
+</html>
